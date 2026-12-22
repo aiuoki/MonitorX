@@ -118,11 +118,10 @@ struct CardLayout: Equatable {
 }
 
 struct BackButton: View {
-    var title = tr("Settings", "Ajustes")
     var action: () -> Void
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: "chevron.left").labelStyle(Tight())
+            Label(tr("Settings", "Ajustes"), systemImage: "chevron.left").labelStyle(Tight())
                 .font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary).contentShape(.rect)
         }
         .buttonStyle(.plain).padding(.leading, 4).frame(maxWidth: .infinity, alignment: .leading)
