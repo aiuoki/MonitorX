@@ -102,13 +102,19 @@ struct Parts: Decodable, Equatable { var mac = true, claude = true }
     var ring: RingStyle = RingStyle(rawValue: UserDefaults.standard.string(forKey: "ring") ?? "") ?? .blocks12 {
         didSet { UserDefaults.standard.set(ring.rawValue, forKey: "ring"); onGauge?() }
     }
-    var section: Section = Section(rawValue: UserDefaults.standard.string(forKey: "section") ?? "") ?? .monitor {
+    var section: Section = UserDefaults.standard.string(forKey: "section") == Section.claude.rawValue ? .claude : .monitor {
         didSet {
-            // These are pages of Settings, not places to come back to.
-            UserDefaults.standard.set(([.about, .look, .bar].contains(section) ? .settings : section).rawValue, forKey: "section")
+            // Settings and its pages are not places to come back to.
+            if section == .monitor || section == .claude {
+                lastHome = section
+                UserDefaults.standard.set(section.rawValue, forKey: "section")
+            }
             onSection?()
         }
     }
+    private var lastHome = UserDefaults.standard.string(forKey: "section") == Section.claude.rawValue ? Section.claude : .monitor
+    /// Where leaving Settings goes: the half seen last, if it is on.
+    var home: Section { !parts.mac ? .claude : !parts.claude ? .monitor : lastHome }
     var showsPercent: Bool = UserDefaults.standard.object(forKey: "percent") as? Bool ?? true {
         didSet { UserDefaults.standard.set(showsPercent, forKey: "percent"); onGauge?() }
     }

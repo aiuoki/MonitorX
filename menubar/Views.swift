@@ -574,6 +574,7 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            BackButton(title: model.home == .claude ? "Claude" : "Mac") { model.section = model.home }
             group {
                 row(tr("Open at login", "Abrir al iniciar sesión")) {
                     Toggle("", isOn: Binding(get: { atLogin }, set: setLogin)).toggleStyle(.switch).controlSize(.small).labelsHidden()
@@ -668,14 +669,14 @@ struct PanelView: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            // The pages to customize have only their way back.
-            if model.section != .look, model.section != .bar { HStack(spacing: 4) {
+            // Settings and its pages have only their way back.
+            if model.section == .monitor || model.section == .claude { HStack(spacing: 4) {
                 if model.parts.mac {
                     tab(.monitor, "Mac") { Pulse().stroke(style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round)).frame(width: 17, height: 13) }
                 }
                 if model.parts.claude { tab(.claude, "Claude") { Image(systemName: "sparkles").font(.system(size: 14)) } }
                 Spacer()
-                choice(.settings, on: [.settings, .about].contains(model.section)) {
+                choice(.settings, on: false) {
                     Image(systemName: "gearshape.fill").font(.system(size: 14)).frame(width: 32)
                         .overlay(alignment: .topTrailing) {
                             if Updater.shared.waiting != nil { Circle().fill(Color.accent1).frame(width: 7, height: 7).offset(x: -3, y: -3) }
