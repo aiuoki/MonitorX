@@ -9,7 +9,7 @@ MonitorX is one small Rust agent, which measures, keeps the history and serves t
 
 ```sh
 ./scripts/build-app.sh          # dist/MonitorX.app (Apple Silicon, macOS 14+); needs Xcode for the icon
-./scripts/build-dmg.sh          # dist/MonitorX-{en,es}.dmg, the installers to share
+./scripts/build-dmg.sh          # dist/MonitorX.dmg and dist/MonitorX-es.dmg, the installers to share
 ./scripts/launchd.sh install    # keep the agent running from login on
 cargo test
 ```
@@ -74,6 +74,6 @@ The icon is an Icon Composer file, `menubar/icon/AppIcon.icon`; `scripts/icon.sw
 1. Raise `version` in `Cargo.toml`, then `./scripts/build-app.sh` and `./scripts/build-dmg.sh`.
 2. Publish a GitHub release with the tag `v<version>` and both installers.
 
-The app looks for the latest release when it opens and once a day (`Updater.swift`). It downloads `MonitorX-en.dmg`, checks its SHA-256 against the one GitHub publishes, the signature of the app and its version, and only then offers to install it. The name of that file must not change. `MONITORX_FEED` points it to another address, for tests.
+The app looks for the latest release when it opens and once a day (`Updater.swift`). It downloads `MonitorX.dmg`, checks its SHA-256 against the one GitHub publishes, the signature of the app and its version, and only then offers to install it. The name of that file must not change. `MONITORX_FEED` points it to another address, for tests.
 
 The app has no Apple developer signature, so what vouches for an update is GitHub: whoever can publish a release there can update the app.

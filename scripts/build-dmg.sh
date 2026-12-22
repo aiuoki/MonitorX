@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the installers to share, dist/MonitorX-en.dmg and dist/MonitorX-es.dmg, from dist/MonitorX.app
+# Builds the installers to share, dist/MonitorX.dmg and dist/MonitorX-es.dmg, from dist/MonitorX.app
 # (run build-app.sh first). Same app; only the window text and the read-me change.
 # Finder lays out the window, so it opens for a moment.
 set -eu
@@ -13,9 +13,9 @@ WANT="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml" | head -1)"
 
 TMP="$(mktemp -d)"
 trap 'hdiutil detach -quiet "/Volumes/$NAME" 2>/dev/null || true; rm -rf "$TMP"' EXIT
-# build <language> <text in the window> <name of the Applications shortcut> <read-me>
+# build <file name> <text in the window> <name of the Applications shortcut> <read-me>
 build() {
-lang="$1" text="$2" folder="$3" readme="$4"
+file="$1" text="$2" folder="$3" readme="$4"
 rm -rf "$TMP"/*
 mkdir -p "$TMP/disk/.background"
 /usr/bin/ditto "$APP" "$TMP/disk/MonitorX.app"
@@ -57,9 +57,9 @@ OSA
 rm -rf "/Volumes/$NAME/.fseventsd"
 sync
 hdiutil detach -quiet "/Volumes/$NAME"
-rm -f "$ROOT/dist/MonitorX-$lang.dmg"
-hdiutil convert -quiet "$TMP/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$ROOT/dist/MonitorX-$lang.dmg"
-echo "Built $ROOT/dist/MonitorX-$lang.dmg"
+rm -f "$ROOT/dist/$file.dmg"
+hdiutil convert -quiet "$TMP/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$ROOT/dist/$file.dmg"
+echo "Built $ROOT/dist/$file.dmg"
 }
-build en "Drag MonitorX to Applications" Applications ReadMe.txt
-build es "Arrastra MonitorX a Aplicaciones" Aplicaciones Leeme.txt
+build MonitorX "Drag MonitorX to Applications" Applications ReadMe.txt
+build MonitorX-es "Arrastra MonitorX a Aplicaciones" Aplicaciones Leeme.txt

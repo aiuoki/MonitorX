@@ -33,7 +33,7 @@ macOS 14 or later · Apple silicon · English and Spanish
 
 ## Install
 
-1. Download `MonitorX-en.dmg` from the [latest release](https://github.com/aiuoki/MonitorX/releases/latest) and open it.
+1. Download `MonitorX.dmg` from the [latest release](https://github.com/aiuoki/MonitorX/releases/latest) and open it.
 2. Drag MonitorX to Applications and open it from there.
 3. macOS blocks it the first time, because the app is not notarized by Apple. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 

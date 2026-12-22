@@ -16,7 +16,7 @@ struct Release: Decodable, Equatable {
 
     var version: String { tag.hasPrefix("v") ? String(tag.dropFirst()) : tag }
     /// Both installers carry the same app.
-    var installer: Asset? { assets.first { $0.name == "MonitorX-en.dmg" } }
+    var installer: Asset? { assets.first { $0.name == "MonitorX.dmg" } }
 
     /// Whether `a` comes after `b`. Anything but numbers and dots is never newer.
     static func isNewer(_ a: String, than b: String) -> Bool {
