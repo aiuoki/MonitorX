@@ -69,6 +69,13 @@ func figure(at x: Double, _ readings: [Reading], percent: Bool) -> Figure? {
     return readings.last?.figure
 }
 
+/// The figure of the menu bar button under a point of the screen, or nil outside the button.
+@MainActor func figure(under point: NSPoint, _ button: NSStatusBarButton, _ readings: [Reading], percent: Bool) -> Figure? {
+    guard let place = button.window?.convertToScreen(button.convert(button.bounds, to: nil)),
+          place.insetBy(dx: -2, dy: -4).contains(point), let picture = button.image?.size.width else { return nil }
+    return figure(at: point.x - place.midX + picture / 2, readings, percent: percent)
+}
+
 /// Several figures in one picture: each icon with its percentage, and its name if needed; the network as two lines.
 func barImage(_ readings: [Reading], percent: Bool, style: RingStyle) -> NSImage {
     let alarm = readings.contains { $0.alarm }

@@ -160,19 +160,18 @@ final class Panel: NSObject, NSApplicationDelegate {
     // MARK: Panel
 
     /// Opens the page of the figure clicked, Mac or Claude. With that page already open, closes the panel.
-    @objc private func toggle() {
+    @MainActor @objc private func toggle() {
         let page = clicked().map { $0.ofClaude ? Section.claude : .monitor } ?? model.home
         if let flyout, model.section == page { return flyout.close() }
         model.section = page
         if flyout == nil { show() }
     }
 
-    private func clicked() -> Figure? {
+    /// Read from the pointer: the event that brings a menu bar click does not always say where it was.
+    @MainActor private func clicked() -> Figure? {
         guard let drawn, let button = item?.button else { return nil }
         if drawn.readings.count == 1 { return drawn.readings[0].figure }
-        guard let event = NSApp.currentEvent, [.leftMouseDown, .leftMouseUp].contains(event.type), event.window == button.window,
-              let picture = (button.cell as? NSButtonCell)?.imageRect(forBounds: button.bounds) else { return nil }
-        return figure(at: button.convert(event.locationInWindow, from: nil).x - picture.minX, drawn.readings, percent: drawn.percent)
+        return figure(under: NSEvent.mouseLocation, button, drawn.readings, percent: drawn.percent)
     }
 
     private func view(_ room: CGFloat) -> PanelView {
