@@ -1,0 +1,58 @@
+{
+  "_help": [
+    "Each assistant message is categorised from the tool calls it makes.",
+    "Every tool call is checked against the rules in order; the first rule that matches gives that call its category.",
+    "'tool' is a regex on the tool name. 'input' (optional) is a regex on the call's main input:",
+    "the command for Bash, the path/pattern/url/query for file and web tools, the JSON input for everything else.",
+    "The message takes the category most of its calls got (ties go to the rule listed first).",
+    "A message with no tool calls inherits the category of the turn it belongs to; a turn with no tool calls at all is 'chat'.",
+    "Edit this file and restart the server: categories are recomputed for every stored message."
+  ],
+  "fallback": "shell",
+  "noTools": "chat",
+  "categories": {
+    "github": "GitHub & git",
+    "testing": "Testing",
+    "video": "Video & render",
+    "deploy": "Deploy & infra",
+    "development": "Development",
+    "research": "Research & reading",
+    "browser": "Browser & QA",
+    "orchestration": "Planning & agents",
+    "shell": "Shell (other)",
+    "chat": "Chat"
+  },
+  "rules": [
+    { "category": "github", "tool": "^mcp__ccd_pr__" },
+    { "category": "github", "tool": "^Bash$", "input": "(^|[;&|(]\\s*|\\s)(git|gh)\\s+[a-z]" },
+
+    { "category": "testing", "tool": "^Bash$", "input": "\\b(npm|pnpm|yarn|bun|npx)\\s+(run\\s+)?test\\b|\\b(vitest|jest|pytest|playwright\\s+test|go\\s+test|cargo\\s+test|xcodebuild\\s+test|node\\s+--test|bun\\s+test|phpunit|rspec)\\b" },
+
+    { "category": "video", "tool": "^mcp__Blender__" },
+    { "category": "video", "tool": "^Bash$", "input": "\\b(blender|ffmpeg|ffprobe|whisper|elevenlabs|yt-dlp)\\b|\\.(mp4|mov|wav|mp3|blend)\\b|render_[a-z]+\\.py|--render" },
+    { "category": "video", "tool": "^(Read|Write|Edit)$", "input": "\\.(blend|mp4|mov|wav|mp3|png|jpg)$" },
+
+    { "category": "deploy", "tool": "^Bash$", "input": "\\b(wrangler|vercel|railway|flyctl|docker|kubectl|terraform|launchctl|ssh|scp|rsync)\\b|\\bdeploy\\b" },
+
+    { "category": "development", "tool": "^(Edit|Write|MultiEdit|NotebookEdit)$" },
+    { "category": "development", "tool": "^Bash$", "input": "\\bsed\\s+-i\\b|\\bcat\\s+>|\\btee\\b|\\b(npm|pnpm|yarn|bun)\\s+(i|install|add|run\\s+build|run\\s+dev)\\b" },
+
+    { "category": "research", "tool": "^(Read|Grep|Glob|WebFetch|WebSearch|LS)$" },
+    { "category": "research", "tool": "^mcp__(context7|codegraph|[0-9a-f]{8}-[0-9a-f-]{27}__)" },
+    { "category": "research", "tool": "^Bash$", "input": "^\\s*(cd\\s+[^;&]+[;&]+\\s*)?(cat|sed\\s+-n|grep|rg|find|ls|head|tail|wc|jq)\\b" },
+
+    { "category": "browser", "tool": "^mcp__(Claude_Browser|claude-in-chrome|Claude_Code_iOS_Simulator|computer-use)__" },
+
+    { "category": "orchestration", "tool": "^(Agent|Task|TaskStop|SendMessage|Skill|ToolSearch|AskUserQuestion|SubagentHandback|SendUserFile|EnterPlanMode|ExitPlanMode)$" },
+    { "category": "orchestration", "tool": "^mcp__(ccd_|engram__|claude-artifacts__|scheduled-tasks__|terminal__)" }
+  ],
+  "projects": {
+    "_help": [
+      "Project = the nearest folder above the message's working folder that holds .git, else that folder's name; the home folder alone gives the conversation's last known project.",
+      "Optional 'root' (e.g. \"~/Code\"): the project is then the first folder under it found in the message's working folder, or else in its tool inputs.",
+      "'aliases' merges folders, e.g. { \"shop-worktrees\": \"shop\" }. Put your own values in ~/Library/Application Support/claude-uso/categories.json."
+    ],
+    "aliases": {},
+    "unknown": "home"
+  }
+}

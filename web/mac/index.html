@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac resources</title>
+  <link rel="stylesheet" href="/mac/styles.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';</script>
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div class="brand">
+        <h1 data-i18n>Mac resources</h1>
+        <p class="sub" id="machine" data-i18n>Reading this Mac…</p>
+      </div>
+      <div class="top-actions">
+        <span class="live" id="live"><span class="dot" aria-hidden="true"></span><span id="live-text" data-i18n>Connecting…</span></span>
+        <a class="ghost-btn" href="/claude/" data-i18n>Claude usage</a>
+        <a class="ghost-btn" href="/mac/guide" data-i18n>Guide</a>
+        <button class="ghost-btn" id="lang-toggle" type="button" aria-label="Cambiar a español / Switch to English"></button>
+        <button class="ghost-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme">Light</button>
+      </div>
+    </header>
+
+    <div id="health"></div>
+
+    <nav class="filters" aria-label="Time window">
+      <div class="seg" id="window" role="group" aria-label="Chart window">
+        <button type="button" data-window="60" data-i18n>1 min</button>
+        <button type="button" data-window="300" data-i18n>5 min</button>
+        <button type="button" data-window="900" data-i18n>15 min</button>
+        <button type="button" data-window="1800" data-i18n>30 min</button>
+      </div>
+    </nav>
+
+    <section class="tiles" id="tiles" aria-label="Right now"></section>
+
+    <div class="charts">
+      <section class="card" aria-labelledby="mem-title">
+        <div class="card-head"><h2 id="mem-title" data-i18n>Memory</h2><p class="card-sub" id="mem-sub"></p></div>
+        <div class="chart mid" id="chart-mem" role="img" aria-label="Memory used over time by kind"></div>
+        <div class="legend" id="legend-mem"></div>
+      </section>
+      <section class="card" aria-labelledby="gpu-title">
+        <div class="card-head"><h2 id="gpu-title">GPU</h2><p class="card-sub" id="gpu-sub">Device utilisation</p></div>
+        <div class="chart mid" id="chart-gpu" role="img" aria-label="GPU utilisation over time"></div>
+      </section>
+      <section class="card" aria-labelledby="cpu-title">
+        <div class="card-head"><h2 id="cpu-title">CPU</h2><p class="card-sub" data-i18n>Share of all cores</p></div>
+        <div class="chart mid" id="chart-cpu" role="img" aria-label="CPU use over time, user and system"></div>
+        <div class="legend" id="legend-cpu"></div>
+      </section>
+      <section class="card" aria-labelledby="net-title">
+        <div class="card-head"><h2 id="net-title" data-i18n>Network</h2><p class="card-sub" data-i18n>All interfaces except loopback</p></div>
+        <div class="chart mid" id="chart-net" role="img" aria-label="Network download and upload over time"></div>
+        <div class="legend" id="legend-net"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:14px" aria-labelledby="most-title">
+      <div class="card-head">
+        <div>
+          <h2 id="most-title">What used the most memory</h2>
+          <p class="card-sub" id="most-sub"></p>
+        </div>
+        <div class="card-tools">
+        <div class="seg small" id="most-metric" role="group" aria-label="Resource">
+          <button type="button" data-metric="memory" data-i18n>Memory</button>
+          <button type="button" data-metric="gpu">GPU</button>
+          <button type="button" data-metric="cpu">CPU</button>
+        </div>
+        <div class="seg small" id="most-span" role="group" aria-label="Period">
+          <button type="button" data-span="window" data-i18n>Chart window</button>
+          <button type="button" data-span="start" data-i18n>Since the agent started</button>
+        </div>
+        </div>
+      </div>
+      <div class="bars" id="most"></div>
+    </section>
+
+    <section class="card" aria-labelledby="where-title">
+      <div class="card-head">
+        <div>
+          <h2 id="where-title" data-i18n>Where it goes, right now</h2>
+          <p class="card-sub" data-i18n>Apps and their helper processes grouped · click a row for its processes</p>
+        </div>
+        <div class="card-tools">
+          <div class="seg small" id="sort" role="group" aria-label="Sort by">
+            <button type="button" data-sort="memory" data-i18n>Memory</button>
+            <button type="button" data-sort="gpu">GPU</button>
+            <button type="button" data-sort="cpu">CPU</button>
+          </div>
+          <input type="search" id="search" placeholder="Filter apps or processes" aria-label="Filter apps or processes" data-i18n-attr="placeholder,aria-label">
+        </div>
+      </div>
+      <div class="table-scroll"><table class="data" id="groups"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="hist-title">
+      <div class="card-head">
+        <div>
+          <h2 id="hist-title" data-i18n>History</h2>
+          <p class="card-sub" id="hist-sub"></p>
+        </div>
+        <div class="card-tools">
+          <div class="seg small" id="hist-span" role="group" aria-label="History period">
+            <button type="button" data-days="1" data-i18n>24 h</button>
+            <button type="button" data-days="7" data-i18n>7 days</button>
+            <button type="button" data-days="30" data-i18n>30 days</button>
+            <button type="button" data-days="90" data-i18n>90 days</button>
+            <button type="button" data-days="365" data-i18n>1 year</button>
+          </div>
+          <label class="date"><span data-i18n>From</span> <input type="date" id="hist-from"></label>
+          <label class="date"><span data-i18n>To</span> <input type="date" id="hist-to"></label>
+          <a class="ghost-btn small" href="/api/mac/history/export" download data-i18n>Export</a>
+          <button class="ghost-btn small" id="hist-import" type="button" data-i18n>Import</button>
+          <input type="file" id="hist-file" accept=".db,.sqlite,application/octet-stream" hidden>
+          <input type="search" id="hist-search" placeholder="Search apps" aria-label="Search apps in history" data-i18n-attr="placeholder,aria-label">
+        </div>
+      </div>
+      <h3 class="sub-title" data-i18n>Memory used</h3>
+      <div class="chart mid" id="hist-mem" role="img" aria-label="Memory used over the selected period"></div>
+      <div class="legend" id="hist-legend"></div>
+      <div id="hist-app" hidden>
+        <h3 class="sub-title" id="hist-app-title"></h3>
+        <div class="hist-pair">
+          <div class="chart mid" id="hist-app-mem" role="img" aria-label="Selected app memory over time"></div>
+          <div><div class="chart mid" id="hist-app-cpu" role="img" aria-label="Selected app CPU and GPU over time"></div><div class="legend" id="hist-app-legend"></div></div>
+        </div>
+      </div>
+      <p class="card-sub" style="margin-top:12px" data-i18n>Apps in this period · click one to see it over time</p>
+      <div class="table-scroll"><table class="data" id="hist-table"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="day-title">
+      <div class="card-head">
+        <div>
+          <h2 id="day-title" data-i18n>Peaks of a day</h2>
+          <p class="card-sub" id="day-sub"></p>
+        </div>
+        <div class="card-tools">
+          <div class="seg small" id="day-metric" role="group" aria-label="What to show" data-i18n-attr="aria-label">
+            <button type="button" data-metric="cpu">CPU</button>
+            <button type="button" data-metric="memory" data-i18n>Memory</button>
+            <button type="button" data-metric="gpu">GPU</button>
+          </div>
+          <button class="ghost-btn small" id="day-prev" type="button" aria-label="Previous day" data-i18n-attr="aria-label">‹</button>
+          <label class="date"><input type="date" id="day-date" aria-label="Day" data-i18n-attr="aria-label"></label>
+          <button class="ghost-btn small" id="day-next" type="button" aria-label="Next day" data-i18n-attr="aria-label">›</button>
+          <button class="ghost-btn small" id="day-today" type="button" data-i18n>Today</button>
+        </div>
+      </div>
+      <div class="chart mid" id="day-chart"></div>
+      <div class="legend" id="day-legend"></div>
+      <div id="day-hour" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="cores-title">
+      <div class="card-head"><h2 id="cores-title" data-i18n>Cores right now</h2><p class="card-sub" id="cores-sub"></p></div>
+      <div class="cores" id="cores"></div>
+    </section>
+
+    <footer class="foot" id="foot">
+      <div data-i18n>CPU per app is a share of one core (100% = one full core), like Activity Monitor. Memory per app is resident memory: shared memory can be counted in more than one app, and compressed or swapped memory is not included. GPU per app is a share of the whole GPU (100% = GPU fully busy), from each app's Metal GPU time.</div>
+      <div data-i18n>Read directly from macOS every 2 seconds while this page is visible, and every 15 seconds otherwise. Nothing is sent anywhere. The live charts keep 30 minutes in memory; History saves every minute (apps every 5 minutes) for 90 days, and a summary per hour and per day for good, to a small SQLite file in your own Library folder.</div>
+    </footer>
+    <div class="tooltip" id="tooltip" role="status" hidden></div>
+  </div>
+  <script type="module" src="/mac/app.js"></script>
+</body>
+</html>

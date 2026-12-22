@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Mac resources</title>
+<script>
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+  document.documentElement.lang = localStorage.getItem('lang') || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en');
+</script>
+<style>
+  :root { color-scheme: dark; --page:#0b0b0c; --card:#161618; --card2:#1f1f22; --text:#efefef; --muted:#9c9c9c; --faint:#6f6f74; --accent:#338ced; }
+  [data-theme="light"] { color-scheme: light; --page:#f6f6f4; --card:#ffffff; --card2:#f0f0ee; --text:#191919; --muted:#5e5e5e; --faint:#7a7a7a; --accent:#1c6fd1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 22px 64px; }
+  .bar { display:flex; justify-content:space-between; align-items:center; margin-bottom: 22px; }
+  .bar a, .bar button { font: inherit; font-size: 14px; color: var(--text); background: var(--card); border: 0; border-radius: 10px; padding: 7px 12px; cursor: pointer; text-decoration: none; }
+  .bar a:hover, .bar button:hover { background: var(--card2); }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  section { background: var(--card); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  p { margin: 0 0 10px; } p:last-child, ul:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 10px; padding-left: 20px; } li { margin: 4px 0; }
+  code, pre { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { background: var(--card2); padding: 1px 6px; border-radius: 6px; }
+  a { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; } .grid b { white-space: nowrap; }
+  .note { color: var(--faint); font-size: 13px; }
+  html[lang="es"] [data-lang="en"], html[lang="en"] [data-lang="es"] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <a href="/mac/"><span data-lang="es">← Volver al panel</span><span data-lang="en">← Back to the dashboard</span></a>
+    <button type="button" id="lang"><span data-lang="es">English</span><span data-lang="en">Español</span></button>
+  </div>
+
+  <div data-lang="es">
+  <h1>Recursos del Mac</h1>
+  <p class="lead">Qué está usando la memoria, la GPU, la CPU, el disco y la red de tu Mac, en tiempo real, agrupado por app y con historial.</p>
+
+  <section>
+    <h2>1. Abrirlo</h2>
+    <ol>
+      <li>Haz doble clic en <code>MonitorX-es.dmg</code> y arrastra <b>MonitorX</b> a Aplicaciones. No hace falta instalar nada más.</li>
+      <li>Ábrela. La primera vez macOS la bloquea porque no viene de la App Store: ve a Ajustes del Sistema → Privacidad y seguridad y pulsa <b>Abrir igualmente</b>.</li>
+    </ol>
+    <p>Las páginas completas están en <a href="http://localhost:4711/mac/">http://localhost:4711/mac/</a>, y aparece una rueda en la barra de menús. En Ajustes → <b>Personalizar la barra</b> eliges qué muestra (uno o varios datos del Mac y del plan de Claude), o la ocultas. En <b>Personalizar el panel</b> eliges el color, cada cuánto se actualiza y qué tarjetas se ven, en qué orden. Al hacer clic se abre un panel con tres secciones: Mac, Claude y Ajustes. No ocupa sitio en el Dock.</p>
+    <p class="note">Con la rueda oculta, abre MonitorX desde Spotlight para ver el panel. <b>Cerrar MonitorX</b> no detiene el agente, que sigue midiendo en segundo plano. En Ajustes también puedes desactivar los recursos del Mac o el uso de Claude; uno de los dos queda siempre activo. Para que arranque solo, marca <b>Abrir al iniciar sesión</b> en Ajustes.</p>
+  </section>
+
+  <section>
+    <h2>2. Qué estás viendo</h2>
+    <div class="grid">
+      <b>Aviso amarillo o rojo</b><span>Aparece cuando macOS se queda sin RAM (presión de memoria): cuánto comprime, cuánto mandó a swap y qué apps ocupan más.</span>
+      <b>Totales</b><span>Memoria usada, la app que más memoria usa, swap, GPU, CPU, red y disco en este momento.</span>
+      <b>Gráficas</b><span>Los últimos 1, 5, 15 o 30 minutos. Pasa el ratón por encima para ver el valor de cada momento.</span>
+      <b>Lo que más usó</b><span>Por app, en la ventana elegida o desde que arrancó. Elige <b>Memoria</b> (media y pico), <b>GPU</b> (tiempo de GPU) o <b>CPU</b> (tiempo de CPU).</span>
+      <b>A dónde se va</b><span>Cada app con todos sus procesos juntos: Chrome con sus pestañas, cada servidor <code>node</code> con el nombre de su proyecto. Haz clic en una fila para ver sus procesos.</span>
+      <b>Historial</b><span>Lo guardado en las últimas 24 h, 7, 30 o 90 días, en 1 año, o entre dos fechas. Busca una app y haz clic en ella para ver su memoria, CPU y GPU en el tiempo.</span>
+      <b>Picos de un día</b><span>Elige un día y mira el pico de cada hora de CPU, memoria o GPU. Haz clic en una hora para ver en qué minuto fue y qué apps lo causaron.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Cómo leer los números</h2>
+    <ul>
+      <li><b>Memoria usada:</b> igual que en el Monitor de Actividad: memoria de apps + fija (wired) + comprimida. La caché de archivos no cuenta: macOS la libera cuando hace falta.</li>
+      <li><b>Memoria por app:</b> aproximada. La compartida puede contarse en dos apps, y la comprimida o en swap no aparece.</li>
+      <li><b>GPU por app:</b> 100% es la GPU entera ocupada, como la columna GPU del Monitor de Actividad (Macs con Apple Silicon).</li>
+      <li><b>CPU por app:</b> 100% es un núcleo entero; una app puede pasar de 100% si usa varios.</li>
+      <li><b>Swap casi lleno y presión en aviso:</b> el Mac va justo de RAM. Cerrar las apps de arriba de la lista de memoria es lo que más ayuda.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Tus datos</h2>
+    <p>Todo lo tuyo se guarda aparte de la app, en <code>~/Library/Application Support/recursos-mac/</code>. Por eso puedes pasarle la app a otra persona: no lleva tus datos, y cada uno tiene los suyos.</p>
+    <ul>
+      <li><b>Historial</b> (<code>history.db</code>, SQLite): un resumen por minuto y uno por app cada 5 minutos. Ese detalle ocupa alrededor de 1,5 MB al día y se guarda 90 días. Además queda para siempre un resumen: cada hora con sus picos y las apps que los causaron, y cada app por día. Son unos 11 MB al año.</li>
+      <li><b>Exportar</b> descarga una copia del historial. <b>Importar</b> la mezcla con el historial de este Mac sin duplicar nada: sirve como copia de seguridad o para pasarlo a otro Mac.</li>
+      <li><b>Grupos propios</b> (opcional): crea <code>groups.json</code> en esa carpeta con tus reglas, con la misma forma que <code>config/groups.json</code> de la app. Tus reglas van primero y el cambio se aplica al guardar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Privacidad</h2>
+    <p>No necesita contraseña de administrador y no envía tus datos a ningún sitio. Mientras miras los recursos del Mac en la barra de menús, la app pregunta tu IP pública a <code>api.ipify.org</code>, que solo ve esa IP. Al abrirse, y una vez al día, mira en GitHub si hay una versión nueva. Solo escucha en tu propio Mac (localhost) y oculta argumentos que parezcan claves o tokens.</p>
+  </section>
+  </div>
+
+  <div data-lang="en">
+  <h1>Mac resources</h1>
+  <p class="lead">What is using your Mac's memory, GPU, CPU, disk and network, live, grouped by app, with history.</p>
+
+  <section>
+    <h2>1. Opening it</h2>
+    <ol>
+      <li>Double-click <code>MonitorX-en.dmg</code> and drag <b>MonitorX</b> to Applications. Nothing else to install.</li>
+      <li>Open it. The first time macOS blocks it because it does not come from the App Store: go to System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</li>
+    </ol>
+    <p>The full pages are at <a href="http://localhost:4711/mac/">http://localhost:4711/mac/</a>, and a ring appears in the menu bar. In Settings → <b>Customize the menu bar</b> you choose what it shows (one or several figures of the Mac and of the Claude plan), or hide it. <b>Customize the panel</b> sets the color, how often it refreshes, and which cards show and in what order. Clicking it opens a panel with three sections: Mac, Claude and Settings. It takes no room in the Dock.</p>
+    <p class="note">With the ring hidden, open MonitorX from Spotlight to see the panel. <b>Quit MonitorX</b> does not stop the agent, which keeps measuring in the background. Settings can also turn off the Mac resources or the Claude usage; one of the two stays on. To start it by itself, tick <b>Open at login</b> in Settings.</p>
+  </section>
+
+  <section>
+    <h2>2. What you are looking at</h2>
+    <div class="grid">
+      <b>Yellow or red banner</b><span>Shows when macOS runs short of RAM (memory pressure): how much it compresses, how much went to swap, and which apps use the most.</span>
+      <b>Totals</b><span>Memory used, the app using the most memory, swap, GPU, CPU, network and disk right now.</span>
+      <b>Charts</b><span>The last 1, 5, 15 or 30 minutes. Hover to see the value at each moment.</span>
+      <b>What used the most</b><span>Per app, over the chart window or since the agent started. Pick <b>Memory</b> (average and peak), <b>GPU</b> (GPU time) or <b>CPU</b> (CPU time).</span>
+      <b>Where it goes</b><span>Every app with all its processes together: Chrome with its tabs, each <code>node</code> server named after its project. Click a row to see its processes.</span>
+      <b>History</b><span>What was saved over the last 24 h, 7, 30 or 90 days, 1 year, or between two dates. Search for an app and click it to see its memory, CPU and GPU over time.</span>
+      <b>Peaks of a day</b><span>Choose a day and see the peak of each hour for CPU, memory or GPU. Click an hour to see in which minute it was and which apps caused it.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Reading the numbers</h2>
+    <ul>
+      <li><b>Memory used:</b> as in Activity Monitor: app memory + wired + compressed. File cache does not count: macOS frees it when needed.</li>
+      <li><b>Memory per app:</b> approximate. Shared memory can count in two apps, and compressed or swapped memory does not show.</li>
+      <li><b>GPU per app:</b> 100% is the whole GPU busy, like Activity Monitor's GPU column (Apple Silicon Macs).</li>
+      <li><b>CPU per app:</b> 100% is one full core; an app can go above 100% using several.</li>
+      <li><b>Swap almost full and pressure at warning:</b> the Mac is short of RAM. Quitting the apps at the top of the memory list helps most.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Your data</h2>
+    <p>Everything of yours is kept apart from the app, in <code>~/Library/Application Support/recursos-mac/</code>. That is why you can give the app to someone else: it carries none of your data, and each person has their own.</p>
+    <ul>
+      <li><b>History</b> (<code>history.db</code>, SQLite): one summary per minute and one per app every 5 minutes. That detail takes about 1.5 MB a day and is kept for 90 days. A summary stays for good: every hour with its peaks and the apps behind them, and every app per day. About 11 MB a year.</li>
+      <li><b>Export</b> downloads a copy of the history. <b>Import</b> merges one into this Mac's history without duplicates: for backups or moving to another Mac.</li>
+      <li><b>Your own groups</b> (optional): create <code>groups.json</code> in that folder with your rules, in the same shape as the app's <code>config/groups.json</code>. Your rules go first, and changes apply on save.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Privacy</h2>
+    <p>It needs no administrator password and sends your data nowhere. While you look at the Mac resources in the menu bar, the app asks <code>api.ipify.org</code> for your public IP address, which is all that service sees. When it opens, and once a day, it looks on GitHub for a new version. It only listens on your own Mac (localhost) and hides arguments that look like keys or tokens.</p>
+  </section>
+  </div>
+</main>
+<script>
+  document.getElementById('lang').addEventListener('click', () => {
+    const next = document.documentElement.lang === 'es' ? 'en' : 'es';
+    document.documentElement.lang = next;
+    localStorage.setItem('lang', next);
+  });
+</script>
+</body>
+</html>

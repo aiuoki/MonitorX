@@ -1,0 +1,228 @@
+{
+  "checkedOn": "2026-12-22",
+  "currency": "USD",
+  "unit": "per million tokens",
+  "sources": [
+    "https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-22 (model prices)",
+    "https://claude.com/pricing, fetched 2026-12-09 (plan prices and plan allowances)"
+  ],
+  "notes": [
+    "Cache writes: 1.25x base input for the 5-minute TTL, 2x for the 1-hour TTL.",
+    "Fast mode is 2x standard on Fable 5.2, Opus 5.6, Opus 5.5 and Opus 5, cache tokens included.",
+    "Haiku 5.5 doubles to a long-context tier when the prompt (input + cache read + cache write) exceeds 100K tokens."
+  ],
+  "models": {
+    "claude-opus-5-6": {
+      "label": "Opus 5.6",
+      "input": 4.0,
+      "output": 20.0,
+      "cacheWrite5m": 5.0,
+      "cacheWrite1h": 8.0,
+      "cacheRead": 0.2,
+      "fastMultiplier": 2
+    },
+    "claude-sonnet-5-6": {
+      "label": "Sonnet 5.6",
+      "input": 2.0,
+      "output": 10.0,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4.0,
+      "cacheRead": 0.1
+    },
+    "claude-fable-5-1": {
+      "label": "Fable 5.1",
+      "input": 10.0,
+      "output": 50.0,
+      "cacheWrite5m": 12.5,
+      "cacheWrite1h": 20.0,
+      "cacheRead": 0.25
+    },
+    "claude-fable-5": {
+      "label": "Fable 5",
+      "input": 10.0,
+      "output": 50.0,
+      "cacheWrite5m": 12.5,
+      "cacheWrite1h": 20.0,
+      "cacheRead": 1.0
+    },
+    "claude-opus-4-8": {
+      "label": "Opus 4.8",
+      "input": 5.0,
+      "output": 25.0,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10.0,
+      "cacheRead": 0.5
+    },
+    "claude-opus-4-7": {
+      "label": "Opus 4.7",
+      "input": 5.0,
+      "output": 25.0,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10.0,
+      "cacheRead": 0.5
+    },
+    "claude-opus-4-6": {
+      "label": "Opus 4.6",
+      "input": 5.0,
+      "output": 25.0,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10.0,
+      "cacheRead": 0.5
+    },
+    "claude-opus-4-5": {
+      "label": "Opus 4.5",
+      "input": 5.0,
+      "output": 25.0,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10.0,
+      "cacheRead": 0.5
+    },
+    "claude-sonnet-4-6": {
+      "label": "Sonnet 4.6",
+      "input": 3.0,
+      "output": 15.0,
+      "cacheWrite5m": 3.75,
+      "cacheWrite1h": 6.0,
+      "cacheRead": 0.3
+    },
+    "claude-sonnet-4-5": {
+      "label": "Sonnet 4.5",
+      "input": 3.0,
+      "output": 15.0,
+      "cacheWrite5m": 3.75,
+      "cacheWrite1h": 6.0,
+      "cacheRead": 0.3
+    },
+    "claude-haiku-4-5": {
+      "label": "Haiku 4.5",
+      "input": 1.0,
+      "output": 5.0,
+      "cacheWrite5m": 1.25,
+      "cacheWrite1h": 2.0,
+      "cacheRead": 0.1
+    },
+    "claude-opus-5-5": {
+      "label": "Opus 5.5",
+      "input": 4.0,
+      "output": 20.0,
+      "cacheWrite5m": 5.0,
+      "cacheWrite1h": 8.0,
+      "cacheRead": 0.2,
+      "fastMultiplier": 2
+    },
+    "claude-sonnet-5-5": {
+      "label": "Sonnet 5.5",
+      "input": 2.0,
+      "output": 10.0,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4.0,
+      "cacheRead": 0.1
+    },
+    "claude-haiku-5-5": {
+      "label": "Haiku 5.5",
+      "input": 0.1,
+      "output": 0.5,
+      "cacheWrite5m": 0.125,
+      "cacheWrite1h": 0.2,
+      "cacheRead": 0.01,
+      "longContext": {
+        "thresholdTokens": 100000,
+        "input": 0.5,
+        "output": 2.5,
+        "cacheWrite5m": 0.625,
+        "cacheWrite1h": 1.0,
+        "cacheRead": 0.05
+      }
+    },
+    "claude-fable-5-2": {
+      "label": "Fable 5.2",
+      "input": 8.0,
+      "output": 40.0,
+      "cacheWrite5m": 10.0,
+      "cacheWrite1h": 16.0,
+      "cacheRead": 0.2,
+      "fastMultiplier": 2
+    },
+    "claude-opus-5": {
+      "label": "Opus 5",
+      "input": 5.0,
+      "output": 25.0,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10.0,
+      "cacheRead": 0.5,
+      "fastMultiplier": 2
+    },
+    "claude-sonnet-5": {
+      "label": "Sonnet 5",
+      "input": 2.0,
+      "output": 10.0,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4.0,
+      "cacheRead": 0.2
+    }
+  },
+  "plans": {
+    "pro": {
+      "label": "Pro",
+      "monthlyUsd": 20,
+      "allowanceVsPro": 1
+    },
+    "max": {
+      "label": "Max",
+      "monthlyUsd": 100,
+      "allowanceVsPro": 5,
+      "current": true
+    },
+    "ultra": {
+      "label": "Ultra",
+      "monthlyUsd": 200,
+      "allowanceVsPro": 10
+    }
+  },
+  "limits": {
+    "calibration": {
+      "checkedOn": "2026-12-10",
+      "maxFiveHourUsd": 175,
+      "evidence": "Starting estimate for the 5-hour ceiling. It adjusts to your own readings.",
+      "scaling": "claude.com/pricing: 'Limit every 5 hours' is 1x for Pro, 5x for Max and 'No 5-hour limit' for Ultra (verified accounts). The Free plan does not include Claude Code.",
+      "live": "Each reading of the real share used, taken from Claude Code, is saved to rate-limits.jsonl in the data folder (~/Library/Application Support/claude-uso) and recalibrates the caps on its own.",
+      "caveat": "Limits are not published in tokens and depend on the model, so caps are estimates from your own readings and blocks. The weekly limit is shown with the Weekly button of the window card; it is not part of this monthly replay."
+    },
+    "weekly": {
+      "anchor": "2026-12-14T00:00:00Z",
+      "calibration": {
+        "checkedOn": "2026-12-10",
+        "maxWeeklyUsd": 2600,
+        "evidence": "Starting estimate for the weekly ceiling. It adjusts to your own readings.",
+        "scaling": "claude.com/pricing: weekly limits are 1x for Pro, 5x for Max and 10x for Ultra. The Free plan does not include Claude Code.",
+        "anchor": "The week resets at a fixed time; until the first reading from Claude Code, Monday at 00:00 UTC is assumed."
+      },
+      "plans": {
+        "free": { "label": "Free", "weeklyUsd": 0, "note": "No Claude Code on Free" },
+        "pro": { "label": "Pro", "weeklyUsd": 520 },
+        "max": { "label": "Max", "weeklyUsd": 2600 },
+        "ultra": { "label": "Ultra", "weeklyUsd": 5200 }
+      }
+    },
+    "plans": {
+      "free": {
+        "label": "Free",
+        "fiveHourUsd": 0,
+        "note": "No Claude Code on Free"
+      },
+      "pro": {
+        "label": "Pro",
+        "fiveHourUsd": 35
+      },
+      "max": {
+        "label": "Max",
+        "fiveHourUsd": 175
+      },
+      "ultra": {
+        "label": "Ultra",
+        "fiveHourUsd": null,
+        "note": "No 5-hour limit"
+      }
+    }
+  }
+}

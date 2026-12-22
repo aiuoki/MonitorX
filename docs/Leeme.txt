@@ -1,0 +1,25 @@
+MONITORX
+
+Muestra cómo va tu Mac y cuánto usas Claude Code, desde la barra de menús.
+Necesita un Mac con chip Apple y macOS 14 o posterior.
+
+INSTALAR
+1. Arrastra MonitorX a la carpeta Aplicaciones.
+2. Ábrela desde Aplicaciones. La primera vez, macOS la bloquea.
+3. Ve a Ajustes del Sistema > Privacidad y seguridad y pulsa "Abrir igualmente".
+4. MonitorX pregunta si quieres abrirla al iniciar sesión. Acepta para que
+   funcione siempre.
+
+USAR
+- Haz clic en la rueda de la barra de menús.
+- En Ajustes eliges qué muestra la rueda, si se oculta y qué partes quieres usar.
+- Si ocultas la rueda, abre MonitorX desde Spotlight para ver el panel.
+
+USO DE CLAUDE (OPCIONAL)
+- La parte de recursos del Mac ya lo lleva todo; no hay que instalar nada más.
+- Los porcentajes exactos del plan necesitan Claude Code para la terminal,
+  con la sesión iniciada. Si falta, MonitorX te avisa y tiene un botón.
+
+Las versiones nuevas aparecen en Ajustes.
+
+Tus datos se quedan en tu Mac.

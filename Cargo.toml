@@ -1,0 +1,24 @@
+[package]
+name = "mac-panel"
+version = "1.0.0"
+edition = "2024"
+description = "One local agent for Mac resources and Claude Code usage"
+
+[dependencies]
+core-foundation = "0.10"
+libc = "0.2"
+macmon = { version = "=0.12.3", default-features = false }
+memchr = "2"
+regex = { version = "1", default-features = false, features = ["std", "perf-inline", "unicode-case", "unicode-perl"] }
+# Links macOS's own libsqlite3 instead of bundling one.
+rusqlite = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1_smol = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true

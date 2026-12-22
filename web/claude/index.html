@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude usage</title>
+  <link rel="stylesheet" href="/claude/styles.css">
+  <script>
+    // Apply the saved theme before first paint (dark by default).
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+  </script>
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div class="brand">
+        <h1 data-i18n>Claude usage</h1>
+        <p class="sub" data-i18n>Every Claude Code conversation on this Mac, priced at API list rates</p>
+      </div>
+      <div class="top-actions">
+        <span class="live" id="live"><span class="dot" aria-hidden="true"></span><span id="live-text" data-i18n>Connecting…</span></span>
+        <a class="ghost-btn" href="/mac/" data-i18n>Mac resources</a>
+        <a class="ghost-btn" href="/claude/guide" data-i18n>Guide</a>
+        <button class="ghost-btn" id="lang-toggle" type="button" aria-label="Cambiar a español / Switch to English"></button>
+        <button class="ghost-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" data-i18n-attr="aria-label">Light</button>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Date range" data-i18n-attr="aria-label">
+      <div class="seg" id="presets" role="group" aria-label="Range presets" data-i18n-attr="aria-label">
+        <button type="button" data-preset="today" data-i18n>Today</button>
+        <button type="button" data-preset="7d" data-i18n>7 days</button>
+        <button type="button" data-preset="30d" data-i18n>30 days</button>
+        <button type="button" data-preset="month" data-i18n>This month</button>
+        <button type="button" data-preset="lastmonth" data-i18n>Last month</button>
+        <button type="button" data-preset="all" data-i18n>All time</button>
+      </div>
+      <label class="date"><span data-i18n>From</span> <input type="date" id="from"></label>
+      <label class="date"><span data-i18n>To</span> <input type="date" id="to"></label>
+    </nav>
+
+    <section class="tiles" id="tiles" aria-label="Totals for the selected range" data-i18n-attr="aria-label"></section>
+
+    <section class="card usage" aria-labelledby="usage-title" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="usage-title"><span data-i18n>Plan usage limits</span> <span class="plan-name" id="usage-plan"></span></h2>
+          <p class="card-sub" id="usage-sub"></p>
+        </div>
+        <span class="badge" id="usage-source"></span>
+      </div>
+      <div class="setup" id="usage-setup" role="status" hidden></div>
+      <div class="usage-rows" id="usage-rows"></div>
+      <p class="fine" id="usage-fine"></p>
+    </section>
+
+    <section class="card plan" aria-labelledby="plan-title">
+      <div class="card-head">
+        <div>
+          <h2 id="plan-title" data-i18n>Does the Max plan pay off?</h2>
+          <p class="card-sub" id="plan-sub"></p>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-hero" id="plan-hero"></div>
+        <figure class="chart-wrap">
+          <figcaption class="chart-title" data-i18n>This month at API prices, cumulative</figcaption>
+          <div class="chart" id="burnup" role="img" aria-label="Cumulative API-equivalent cost this month against plan prices" data-i18n-attr="aria-label"></div>
+          <div class="legend" id="burnup-legend"></div>
+        </figure>
+      </div>
+      <div class="plan-months">
+        <h3 class="chart-title" data-i18n>Month by month</h3>
+        <div id="months"></div>
+      </div>
+    </section>
+
+    <section class="card window" aria-labelledby="window-title" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="window-title" data-i18n>This 5-hour window</h2>
+          <p class="card-sub" id="window-sub"></p>
+        </div>
+        <div class="card-tools">
+          <span class="badge" id="window-source"></span>
+          <div class="seg small" id="window-mode" role="group" aria-label="Limit window" data-i18n-attr="aria-label">
+            <button type="button" data-mode="five_hour" data-i18n>5 hours</button>
+            <button type="button" data-mode="weekly" data-i18n>Weekly</button>
+          </div>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <div class="limits-list" id="window-plans"></div>
+        <figure class="chart-wrap">
+          <figcaption class="chart-title" id="window-chart-title" data-i18n>Use in this window against each plan's ceiling, at API prices</figcaption>
+          <div class="chart" id="window-chart" role="img" aria-label="Cumulative use in the current 5-hour window with each plan's ceiling" data-i18n-attr="aria-label"></div>
+        </figure>
+      </div>
+      <div class="win-stats" id="window-stats" aria-label="What happened in this window" data-i18n-attr="aria-label"></div>
+      <details class="win-recent">
+        <summary data-i18n>Recent windows</summary>
+        <div class="table-scroll"><table class="data" id="window-table"></table></div>
+      </details>
+      <p class="fine" id="window-fine"></p>
+    </section>
+
+    <section class="card limits" aria-labelledby="limits-title">
+      <div class="card-head">
+        <div>
+          <h2 id="limits-title" data-i18n>Where the 5-hour limit would have stopped you</h2>
+          <p class="card-sub" id="limits-sub"></p>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <div class="limits-list" id="limits-list"></div>
+        <figure class="chart-wrap">
+          <figcaption class="chart-title" data-i18n>Work done this month under each plan, at API prices</figcaption>
+          <div class="chart" id="limits-chart" role="img" aria-label="Cumulative work done this month under each plan's 5-hour limit" data-i18n-attr="aria-label"></div>
+          <div class="stops" id="limits-stops" aria-label="When each plan would have been blocked" data-i18n-attr="aria-label"></div>
+          <div class="legend" id="limits-legend"></div>
+        </figure>
+      </div>
+      <p class="fine" id="limits-fine"></p>
+    </section>
+
+    <section class="card" aria-labelledby="trend-title">
+      <div class="card-head">
+        <h2 id="trend-title" data-i18n>Spend over time</h2>
+        <div class="card-tools">
+          <div class="seg small" id="grain" role="group" aria-label="Granularity" data-i18n-attr="aria-label">
+            <button type="button" data-grain="day" data-i18n>Day</button>
+            <button type="button" data-grain="week" data-i18n>Week</button>
+            <button type="button" data-grain="month" data-i18n>Month</button>
+          </div>
+          <button type="button" class="ghost-btn small" data-table-toggle="trend" data-i18n>Table</button>
+        </div>
+      </div>
+      <div class="chart tall" id="trend" role="img" aria-label="API-equivalent cost over time by model" data-i18n-attr="aria-label"></div>
+      <div class="legend" id="trend-legend"></div>
+      <div class="table-view" id="trend-table" hidden></div>
+    </section>
+
+    <div class="split">
+      <section class="card" aria-labelledby="cat-title">
+        <div class="card-head">
+          <h2 id="cat-title" data-i18n>By kind of work</h2>
+          <p class="card-sub"><span data-i18n>Inferred from each turn's tool calls · rules in</span> <code>config/categories.json</code></p>
+        </div>
+        <div class="bars" id="by-category"></div>
+      </section>
+      <section class="card" aria-labelledby="proj-title">
+        <div class="card-head">
+          <h2 id="proj-title" data-i18n>By project</h2>
+          <p class="card-sub" data-i18n>From the project folder Claude worked in</p>
+        </div>
+        <div class="bars" id="by-project"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="model-title">
+      <div class="card-head">
+        <h2 id="model-title" data-i18n>By model</h2>
+        <p class="card-sub" id="pricing-note"></p>
+      </div>
+      <div class="table-scroll"><table class="data" id="by-model"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="conv-title">
+      <div class="card-head">
+        <h2 id="conv-title" data-i18n>Conversations</h2>
+        <input type="search" id="conv-search" placeholder="Filter by name, project or kind" aria-label="Filter conversations" data-i18n-attr="placeholder,aria-label">
+      </div>
+      <div class="table-scroll"><table class="data" id="conversations"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="hist-title">
+      <div class="card-head">
+        <div>
+          <h2 id="hist-title" data-i18n>History</h2>
+          <p class="card-sub" id="hist-sub"></p>
+        </div>
+        <div class="card-tools wrap">
+          <a class="ghost-btn small" href="/api/claude/history/export" download data-i18n>Export</a>
+          <button class="ghost-btn small" id="hist-import" type="button" data-i18n>Import</button>
+          <input type="file" id="hist-file" accept=".db,.sqlite,application/octet-stream" hidden>
+        </div>
+      </div>
+      <div class="hist-filters">
+        <div class="seg small" id="hist-span" role="group" aria-label="History period" data-i18n-attr="aria-label">
+          <button type="button" data-days="7" data-i18n>7 days</button>
+          <button type="button" data-days="30" data-i18n>30 days</button>
+          <button type="button" data-days="90" data-i18n>90 days</button>
+          <button type="button" data-days="0" data-i18n>All</button>
+        </div>
+        <label class="date"><span data-i18n>From</span> <input type="date" id="hist-from"></label>
+        <label class="date"><span data-i18n>To</span> <input type="date" id="hist-to"></label>
+        <input type="search" id="hist-search" placeholder="Search titles, prompts, projects, models, commands" aria-label="Search the history" data-i18n-attr="placeholder,aria-label">
+      </div>
+      <p class="hist-total" id="hist-total" role="status"></p>
+      <div class="table-scroll"><table class="data" id="hist-table"></table></div>
+      <div class="hist-more"><button class="ghost-btn small" id="hist-more" type="button" hidden data-i18n>Show more</button></div>
+    </section>
+
+    <footer class="foot" id="foot"></footer>
+    <div class="tooltip" id="tooltip" role="status" hidden></div>
+  </div>
+  <script type="module" src="/claude/app.js"></script>
+</body>
+</html>
