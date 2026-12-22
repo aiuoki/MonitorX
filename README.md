@@ -12,6 +12,8 @@ macOS 14 or later · Apple silicon · English and Spanish
 
 ⭐ **If you like MonitorX, [leave a star](https://github.com/aiuoki/MonitorX).** It helps other people find it.
 
+☕ [Buy me a coffee](https://buymeacoffee.com/danielceban)
+
 </div>
 
 ## What it shows
@@ -77,6 +79,10 @@ Contributions are welcome, big or small.
 - **Languages:** issues and pull requests are in English. Text in the app needs both English and Spanish; if you only speak one, say so and we will add the other.
 
 Contributions are released under the same [MIT license](LICENSE).
+
+## Support the project
+
+MonitorX is free. If it is useful to you, you can [buy me a coffee](https://buymeacoffee.com/danielceban). A star helps too.
 
 ## Credits
 

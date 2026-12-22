@@ -12,6 +12,8 @@ macOS 14 o posterior · Chip Apple · Español e inglés
 
 ⭐ **Si te gusta MonitorX, [deja una estrella](https://github.com/aiuoki/MonitorX).** Ayuda a que más gente la encuentre.
 
+☕ [Invítame a un café](https://buymeacoffee.com/danielceban)
+
 </div>
 
 ## Qué muestra
@@ -77,6 +79,10 @@ Toda aportación es bienvenida, grande o pequeña.
 - **Idiomas:** los issues y los pull requests van en inglés. Los textos de la app necesitan inglés y español; si solo hablas uno, dilo y añadiremos el otro.
 
 Las aportaciones se publican con la misma [licencia MIT](LICENSE).
+
+## Apoyar el proyecto
+
+MonitorX es gratis. Si te resulta útil, puedes [invitarme a un café](https://buymeacoffee.com/danielceban). Una estrella también ayuda.
 
 ## Créditos
 
