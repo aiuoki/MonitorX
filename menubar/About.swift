@@ -38,6 +38,8 @@ struct AboutView: View {
                 HStack { Text(tr("Made by", "Hecha por")); Spacer(); Text("Daniel Ceban").foregroundStyle(.secondary) }.frame(minHeight: 20)
                 Divider()
                 StarLink()
+                Divider()
+                CoffeeLink()
             }
             .padding(12).background(Color.card, in: .rect(cornerRadius: 12))
         }
@@ -130,6 +132,28 @@ struct StarLink: View {
         .buttonStyle(.plain)
         .onHover { over in withAnimation(.spring(duration: 0.35, bounce: 0.4)) { hover = over } }
         .help(tr("Give it a star on GitHub", "Dale una estrella en GitHub"))
+    }
+}
+
+/// Donations. The cup fills with color under the pointer, like the star above it.
+struct CoffeeLink: View {
+    @State var hover = false
+
+    var body: some View {
+        Link(destination: URL(string: "https://buymeacoffee.com/danielceban")!) {
+            HStack(spacing: 7) {
+                Text(tr("Support", "Apoyar"))
+                Spacer()
+                Text("Buy me a coffee").foregroundStyle(hover ? .primary : .secondary)
+                Image(systemName: hover ? "cup.and.saucer.fill" : "cup.and.saucer").font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(hover ? Color.star : .secondary).frame(width: 15, height: 15)
+                    .scaleEffect(hover ? 1.15 : 1).rotationEffect(.degrees(hover ? -10 : 0))
+            }
+            .frame(minHeight: 20).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .onHover { over in withAnimation(.spring(duration: 0.35, bounce: 0.4)) { hover = over } }
+        .help(tr("Opens buymeacoffee.com", "Abre buymeacoffee.com"))
     }
 }
 
