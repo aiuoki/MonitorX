@@ -10,6 +10,8 @@
 
 macOS 14 or later · Apple silicon · English and Spanish
 
+⭐ **If you like MonitorX, [leave a star](https://github.com/aiuoki/MonitorX).** It helps other people find it.
+
 </div>
 
 ## What it shows
@@ -65,6 +67,16 @@ cargo test
 ```
 
 The API, the data folders and how releases work are in [docs/development.md](docs/development.md).
+
+## Contributing
+
+Contributions are welcome, big or small.
+
+- **Found a bug or have an idea?** [Open an issue](https://github.com/aiuoki/MonitorX/issues/new). For a bug, include your macOS version, your MonitorX version (**Settings → About MonitorX**) and the steps to see it. Check that screenshots do not show your public IP address.
+- **Want to change the code?** Fork the repository, create a branch, run `cargo test`, and open a pull request that explains what changes and why. For something large, open an issue first so we can agree on it.
+- **Languages:** issues and pull requests are in English. Text in the app needs both English and Spanish; if you only speak one, say so and we will add the other.
+
+Contributions are released under the same [MIT license](LICENSE).
 
 ## Credits
 
