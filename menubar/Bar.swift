@@ -40,19 +40,33 @@ struct Reading: Equatable {
     var spoken: String { "\(figure.label) \(rates.map { "↓ \($0[0]) ↑ \($0[1])" } ?? percent)" }
 }
 
+private let barGap = 9.0
+
+private func barText(_ s: String, _ size: Double, _ weight: NSFont.Weight, _ color: NSColor) -> NSAttributedString {
+    NSAttributedString(string: s, attributes: [.font: NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight), .foregroundColor: color])
+}
+
+private func barWidth(_ r: Reading, percent: Bool) -> Double {
+    if r.rates != nil { return ceil(barText("↓ 000,0 MB/s", 9, .medium, .black).size().width) }
+    let name = barText(r.figure.short, percent ? 7.5 : 9, .semibold, .black).size().width
+    return 18 + 4 + ceil(max(name, percent ? barText("100%", 10.5, .medium, .black).size().width : 0))
+}
+
+/// The figure drawn at `x` in the picture below. The space between two goes half to each.
+func figure(at x: Double, _ readings: [Reading], percent: Bool) -> Figure? {
+    var end = -barGap / 2
+    for r in readings {
+        end += barWidth(r, percent: percent) + barGap
+        if x < end { return r.figure }
+    }
+    return readings.last?.figure
+}
+
 /// Several figures in one picture: each ring with its name and percentage, the network as two lines.
 func barImage(_ readings: [Reading], percent: Bool, style: RingStyle) -> NSImage {
     let alarm = readings.contains { $0.alarm }
-    let height = 20.0, gap = 9.0
-    func text(_ s: String, _ size: Double, _ weight: NSFont.Weight, _ color: NSColor) -> NSAttributedString {
-        NSAttributedString(string: s, attributes: [.font: NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight), .foregroundColor: color])
-    }
-    func width(_ r: Reading) -> Double {
-        if r.rates != nil { return ceil(text("↓ 000,0 MB/s", 9, .medium, .black).size().width) }
-        let name = text(r.figure.short, percent ? 7.5 : 9, .semibold, .black).size().width
-        return 18 + 4 + ceil(max(name, percent ? text("100%", 10.5, .medium, .black).size().width : 0))
-    }
-    let widths = readings.map(width)
+    let height = 20.0, gap = barGap, text = barText
+    let widths = readings.map { barWidth($0, percent: percent) }
     let image = NSImage(size: NSSize(width: widths.reduce(0, +) + gap * Double(max(readings.count - 1, 0)), height: height), flipped: false) { _ in
         var x = 0.0
         for (r, w) in zip(readings, widths) {
