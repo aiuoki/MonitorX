@@ -134,7 +134,7 @@ final class Panel: NSObject, NSApplicationDelegate {
         drawn = look
         let spoken = look.readings.map(\.spoken).joined(separator: ", ")
         if look.readings.count == 1, let r = look.readings.first, r.rates == nil {
-            button?.image = ringImage(r.share, alarm: r.alarm, style: look.ring)
+            button?.image = ringImage(r.share, alarm: r.alarm, ofClaude: r.figure.ofClaude, style: look.ring)
             button?.attributedTitle = NSAttributedString(string: look.percent ? " " + r.percent : "", attributes: [
                 .font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: r.alarm ? .bold : .regular),
                 .foregroundColor: r.alarm ? NSColor.systemOrange : NSColor.controlTextColor,

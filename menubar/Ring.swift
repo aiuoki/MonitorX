@@ -51,10 +51,11 @@ enum RingStyle: String, CaseIterable, Identifiable {
 }
 
 /// A template image, so it follows the menu bar's color, unless it is an alarm.
-func ringImage(_ share: Double?, alarm: Bool = false, style: RingStyle) -> NSImage {
+func ringImage(_ share: Double?, alarm: Bool = false, ofClaude: Bool = false, style: RingStyle) -> NSImage {
     let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { r in
         let color = alarm ? NSColor.systemOrange : .black
-        drawRing(share, color, style, NSPoint(x: r.midX, y: r.midY))
+        let center = NSPoint(x: r.midX, y: r.midY)
+        if ofClaude { drawStar(share, color, center) } else { drawRing(share, color, style, center) }
         return true
     }
     image.isTemplate = !alarm
@@ -68,4 +69,31 @@ func drawRing(_ share: Double?, _ color: NSColor, _ style: RingStyle, _ center: 
         color.withAlphaComponent(0.3 + 0.7 * lit).setFill()
         piece.fill()
     }
+}
+
+/// The limits of Claude: a star inside a plain ring, to tell them from the figures of the Mac.
+func drawStar(_ share: Double?, _ color: NSColor, _ c: NSPoint) {
+    let radius = 7.9, share = min(max(share ?? 0, 0), 1)
+    let track = NSBezierPath(ovalIn: NSRect(x: c.x - radius, y: c.y - radius, width: radius * 2, height: radius * 2))
+    track.lineWidth = 1.9
+    color.withAlphaComponent(0.3).setStroke()
+    track.stroke()
+    if share > 0 {
+        let arc = NSBezierPath()
+        arc.appendArc(withCenter: c, radius: radius, startAngle: 90, endAngle: 90 - 360 * share, clockwise: true)
+        arc.lineWidth = 1.9
+        arc.lineCapStyle = .round
+        color.setStroke()
+        arc.stroke()
+    }
+    let star = NSBezierPath(), size = 5.0, waist = 1.2
+    star.move(to: NSPoint(x: c.x, y: c.y + size))
+    for i in 0..<4 {
+        let tip = Double(-i) * .pi / 2, side = tip + .pi / 4
+        let bend = NSPoint(x: c.x + cos(side) * waist, y: c.y + sin(side) * waist)
+        star.curve(to: NSPoint(x: c.x + cos(tip) * size, y: c.y + sin(tip) * size), controlPoint1: bend, controlPoint2: bend)
+    }
+    star.close()
+    color.setFill()
+    star.fill()
 }

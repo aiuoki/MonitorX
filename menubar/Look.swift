@@ -169,7 +169,7 @@ struct BarView: View {
             }
             if !model.hidden {
                 Block {
-                    HStack { Text(tr("Style", "Estilo")); Spacer(); HStack(spacing: 4) { ForEach(RingStyle.allCases) { style($0) } } }
+                    HStack { Text(tr("Mac ring", "Rueda del Mac")); Spacer(); HStack(spacing: 4) { ForEach(RingStyle.allCases) { style($0) } } }
                     Divider()
                     toggle(tr("Show the percentage", "Mostrar el porcentaje"), $model.showsPercent)
                     Divider()
